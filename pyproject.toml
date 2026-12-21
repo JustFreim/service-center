@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "UP046"]  # Depends() в аргументах это норма для FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=60"
+filterwarnings = ["ignore::DeprecationWarning","ignore:Dialect sqlite\\+pysqlite does \\*not\\* support Decimal"]
+
+[tool.coverage.run]
+omit = ["app/__init__.py"]
