@@ -1,0 +1,44 @@
+digraph UC {
+rankdir=LR; fontname="DejaVu Sans"; nodesep=0.25; ranksep=1.6;
+node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9];
+subgraph cluster_sys { label="Информационная система сервисного центра"; style="rounded"; color="#1D5FC4"; fontcolor="#10294A";
+node [shape=ellipse, style=filled, fillcolor="#E7F0FC", color="#1D5FC4"];
+guest0 [label="Регистрация"];
+guest1 [label="Вход в систему"];
+user0 [label="Просмотр своих заявок"];
+user1 [label="Фильтр по диапазону суммы"];
+user2 [label="Просмотр карточки заявки"];
+user3 [label="Создание заявки"];
+user4 [label="Редактирование своей заявки"];
+user5 [label="Отчёт по своим заявкам"];
+admin0 [label="Просмотр всех заявок"];
+admin1 [label="Смена статуса заявки"];
+admin2 [label="Назначение мастера"];
+admin3 [label="Удаление заявки"];
+admin4 [label="Управление услугами"];
+admin5 [label="Управление клиентами и мастерами"];
+admin6 [label="Отчёт по всем заявкам"];
+calc [label="Расчёт стоимости и скидки 6%"];
+}
+node [shape=box, style="filled", fillcolor="#10294A", fontcolor="white", color="#10294A"];
+guest [label="Гость"]; user [label="Пользователь"]; admin [label="Администратор"];
+guest -> guest0 [arrowhead=none];
+guest -> guest1 [arrowhead=none];
+user -> user0 [arrowhead=none];
+user -> user1 [arrowhead=none];
+user -> user2 [arrowhead=none];
+user -> user3 [arrowhead=none];
+user -> user4 [arrowhead=none];
+user -> user5 [arrowhead=none];
+admin -> admin0 [arrowhead=none];
+admin -> admin1 [arrowhead=none];
+admin -> admin2 [arrowhead=none];
+admin -> admin3 [arrowhead=none];
+admin -> admin4 [arrowhead=none];
+admin -> admin5 [arrowhead=none];
+admin -> admin6 [arrowhead=none];
+admin -> user [arrowhead=empty, style=dashed, label="включает права"];
+user3 -> calc [style=dashed, label="include"];
+user4 -> calc [style=dashed, label="include"];
+{rank=same; guest; user; admin;}
+}
